@@ -12,6 +12,10 @@ through a private Photon Realtime room.
 - **Study password**: a different password for the 3D Study. If left blank during
   an upgrade, it temporarily falls back to the Remote password.
 - **Study entities**: the entity IDs the Study profile may receive or control.
+- **Study only entities**: entity IDs blocked from both snapshots and commands
+  in the main Remote profile. An entity still needs to be selected in the picker
+  and listed under Study entities to be visible in Study. Use different passwords
+  for the two profiles if the Study controls are intended to be private.
 - **Debug**: leave disabled unless diagnosing a connection problem.
 
 The add-on receives a short-lived internal Home Assistant token from Supervisor.

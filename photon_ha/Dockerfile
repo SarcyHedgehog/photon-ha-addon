@@ -15,7 +15,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-COPY photon-bridge.mjs admin-app.js admin.html styles.css addon-entry.mjs ./
+COPY photon-bridge.mjs entity-access.mjs admin-app.js admin.html styles.css addon-entry.mjs ./
 COPY exposed-entities.example.json ./
 COPY vendor ./vendor
 COPY run.sh /run.sh

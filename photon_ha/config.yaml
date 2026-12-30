@@ -1,5 +1,5 @@
 name: Photon HA Bridge
-version: "0.2.3"
+version: "0.2.4"
 slug: photon_ha_bridge
 description: Private Photon Realtime bridge for selected Home Assistant entities
 url: https://github.com/SarcyHedgehog/photon-ha-addon
@@ -35,6 +35,7 @@ options:
     - sensor.heater_today_s_consumption
     - sensor.office_standard_today_s_consumption
     - sensor.back_garden_motion_illuminance
+  study_only_entities: []
   debug: false
 schema:
   photon_app_id: str
@@ -43,4 +44,5 @@ schema:
   remote_password: password
   study_password: password
   study_entities: [str]
+  study_only_entities: [str]
   debug: bool

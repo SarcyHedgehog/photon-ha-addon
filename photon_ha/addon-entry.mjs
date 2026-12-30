@@ -33,6 +33,9 @@ const config = {
     remote: {
       password: String(options.remote_password),
       entities: "all",
+      excludeEntities: Array.isArray(options.study_only_entities)
+        ? options.study_only_entities.map(id => migrateEntityId(String(id).trim()))
+        : [],
     },
     study: {
       password: String(options.study_password || options.remote_password),

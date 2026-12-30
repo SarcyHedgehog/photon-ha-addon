@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- Adds an optional Study-only list to keep selected entities out of the main
+  Remote profile, for both viewing and control.
+
 ## 0.2.3
 
 - Adds the heater and office-monitor daily energy sensors to the default Study profile.

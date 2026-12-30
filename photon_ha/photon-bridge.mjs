@@ -4,6 +4,7 @@ import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import WebSocket from "ws";
+import { entityAccessFor, profileAllows } from "./entity-access.mjs";
 
 const ROOT = process.cwd();
 const CONFIG_PATH = process.env.PHOTON_HA_CONFIG || path.join(ROOT, "bridge.config.json");
@@ -50,17 +51,10 @@ function accessProfilesFor(config) {
   for (const [id, value] of Object.entries(configured)) {
     const password = String(value?.password || "");
     if (!password) throw new Error(`Access profile ${id} must define a password`);
-    const entities = value.entities === "all"
-      ? null
-      : new Set(Array.isArray(value.entities) ? value.entities.map(String) : []);
-    profiles.set(id, { id, passwordHash: sha256(password), entities });
+    profiles.set(id, { id, passwordHash: sha256(password), ...entityAccessFor(value) });
   }
   if (!profiles.size) throw new Error("At least one access profile must be configured");
   return profiles;
-}
-
-function profileAllows(profile, entityId) {
-  return profile?.entities === null || profile?.entities?.has(entityId);
 }
 
 function controlFor(entityId, attributes = {}) {
